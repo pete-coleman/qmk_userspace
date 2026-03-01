@@ -16,6 +16,7 @@ enum layers {
   _QWERTY,
   _LOWER,
   _RAISE,
+  _NUMPAD,
   _FUNC,
 };
 
@@ -25,10 +26,10 @@ enum layers {
 #define CTL_ENT     LCTL_T(KC_ENT)
 #define CTL_SPC     LCTL_T(KC_SPC)
 #define LOW_TAB     LT(_LOWER, KC_TAB)
+#define LOW_TAB     LT(_LOWER, KC_TAB)
+#define NUM_ENT     LT(_NUMPAD, KC_ENT)
 #define OSL_FUN     OSL(_FUNC)
-#define OSM_AGR     OSM(MOD_RALT)
 #define OSM_CTL     OSM(MOD_LCTL)
-#define OSM_GUI     OSM(MOD_RALT)
 #define OSM_LALT    OSM(MOD_LALT)
 #define OSM_RALT    OSM(MOD_RALT)
 #define OSM_SFT     OSM(MOD_LSFT)
@@ -41,11 +42,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //,--------------------------------------------------------------.  ,--------------------------------------------------------------.
        KC_TAB,    KC_Q,    KC_W,    KC_E,    KC_R,    KC_T, KC_VOLU,   KC_NO   ,KC_Y    ,KC_U    ,KC_I    ,KC_O    , KC_P   ,KC_DEL  ,
   //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
-     OSM_LALT,    KC_A,    KC_S,    KC_D,    KC_F,    KC_G, KC_VOLD,   KC_NO   ,KC_H    ,KC_J    ,KC_K    ,KC_L    ,KC_QUOT ,OSM_RALT,
+     OSM_LALT,    KC_A,    KC_S,    KC_D,    KC_F,    KC_G, KC_VOLD,   KC_NO   ,KC_H    ,KC_J    ,KC_K    ,KC_L    ,KC_SCLN ,KC_QUOT ,
   //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
       KC_LGUI,    KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,                     KC_N    ,KC_M    ,KC_COMM ,KC_DOT  ,KC_SLSH ,OSL_FUN ,
   //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-                                          OSM_SFT, LOW_TAB, CTL_ENT,   KC_SPC  ,RSE_BSP ,OSM_CTL
+                                          OSM_SFT, LOW_TAB, NUM_ENT,   KC_SPC  ,RSE_BSP ,OSM_CTL
                                       //`--------------------------'  `--------------------------'
   ),
   [_LOWER] = LAYOUT_split_3x6_3_ex2(
@@ -65,18 +66,29 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
       KC_TRNS,    KC_0,    KC_4,    KC_5,    KC_6, KC_MINS, KC_TRNS,   KC_NO   ,KC_LEFT ,KC_DOWN ,KC_UP   ,KC_RGHT ,KC_NO   ,KC_TRNS ,
   //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
-      OSM_SFT,   KC_NO,    KC_7,    KC_8,    KC_9,  KC_EQL,                     KC_NO   ,KC_PGDN ,KC_PGUP ,KC_DOT  ,KC_SLSH ,KC_TRNS ,
+      KC_TRNS,   KC_NO,    KC_7,    KC_8,    KC_9,  KC_EQL,                     KC_NO   ,KC_PGDN ,KC_PGUP ,KC_DOT  ,KC_SLSH ,KC_TRNS ,
   //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-                                          KC_LGUI, KC_BSPC, CTL_SPC,   KC_TRNS ,KC_TRNS ,KC_TRNS
+                                          KC_TRNS, KC_BSPC, CTL_SPC,   KC_TRNS ,KC_TRNS ,KC_TRNS
+                                      //`--------------------------'  `--------------------------'
+  ),
+  [_NUMPAD] = LAYOUT_split_3x6_3_ex2(
+  //,--------------------------------------------------------------.  ,--------------------------------------------------------------.
+      KC_TRNS,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO, KC_TRNS,   KC_NO   ,KC_PLUS ,KC_7    ,KC_8    ,KC_9    ,KC_NO   ,KC_TRNS ,
+  //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
+      KC_TRNS, C(KC_A),   KC_NO,   KC_NO,   KC_NO,   KC_NO, KC_TRNS,   KC_NO   ,KC_MINS ,KC_4    ,KC_5    ,KC_6    ,KC_NO   ,KC_TRNS ,
+  //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
+      KC_TRNS, C(KC_Z), C(KC_X), C(KC_C), C(KC_V),   KC_NO,                     KC_EQL  ,KC_1    ,KC_2    ,KC_3    ,KC_TRNS ,OSM_CTL ,
+  //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+                                          KC_TRNS, KC_TRNS, KC_TRNS,   KC_TRNS ,KC_TRNS ,KC_0
                                       //`--------------------------'  `--------------------------'
   ),
   [_FUNC] = LAYOUT_split_3x6_3_ex2(
   //,--------------------------------------------------------------.  ,--------------------------------------------------------------.
-      KC_TRNS,   KC_NO,   KC_F1,   KC_F2,   KC_F3,  KC_F10, KC_TRNS,   KC_NO   ,KC_NO   ,KC_NO   ,KC_NO   ,KC_NO   ,KC_NO   ,KC_TRNS ,
+      KC_TRNS,   KC_NO,   KC_F7,   KC_F8,   KC_F9,  KC_F10, KC_TRNS,   KC_NO   ,KC_NO   ,KC_NO   ,KC_NO   ,KC_NO   ,KC_NO   ,KC_TRNS ,
   //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
       KC_TRNS,   KC_NO,   KC_F4,   KC_F5,   KC_F6,  KC_F11, KC_TRNS,   KC_NO   ,KC_NO   ,KC_NO   ,KC_NO   ,KC_NO   ,KC_NO   ,KC_TRNS ,
   //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
-      KC_TRNS,   KC_NO,   KC_F7,   KC_F8,   KC_F9,  KC_F12,                     KC_NO   ,KC_NO   ,KC_NO   ,KC_NO   ,KC_NO   ,KC_TRNS ,
+      KC_TRNS,   KC_NO,   KC_F1,   KC_F2,   KC_F3,  KC_F12,                     KC_NO   ,KC_NO   ,KC_NO   ,KC_NO   ,KC_NO   ,KC_TRNS ,
   //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
                                           KC_TRNS, KC_TRNS, KC_TRNS,   KC_TRNS ,KC_TRNS ,KC_TRNS
                                       //`--------------------------'  `--------------------------'
